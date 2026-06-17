@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StreamVault — Video Platform</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ── TOP NAV ── -->
+  <header class="topbar">
+    <button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle sidebar">
+      <span></span><span></span><span></span>
+    </button>
+
+    <a class="logo" href="#" id="homeLink">
+      <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+        <rect width="28" height="28" rx="6" fill="var(--accent)"/>
+        <polygon points="10,7 22,14 10,21" fill="#0a0a0f"/>
+      </svg>
+      <span>Stream<strong>Vault</strong></span>
+    </a>
+
+    <div class="search-wrap">
+      <input
+        type="text"
+        id="searchInput"
+        class="search-input"
+        placeholder="Search videos, channels, topics…"
+        autocomplete="off"
+      />
+      <button class="search-btn" id="searchBtn" aria-label="Search">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+      </button>
+      <div class="search-suggestions" id="searchSuggestions"></div>
+    </div>
+
+    <div class="topbar-right">
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark/light mode">
+        <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>
+        </svg>
+        <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="5"/>
+          <line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+          <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+        </svg>
+      </button>
+      <div class="avatar" title="Profile">SV</div>
+    </div>
+  </header>
+
+  <!-- ── LAYOUT ── -->
+  <div class="layout">
+
+    <!-- SIDEBAR -->
+    <nav class="sidebar" id="sidebar">
+      <ul class="nav-list">
+        <li><a href="#" class="nav-item active" data-filter="all" id="navHome">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          Home
+        </a></li>
+        <li><a href="#" class="nav-item" data-filter="trending">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          Trending
+        </a></li>
+        <li><a href="#" class="nav-item" data-filter="technology">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          Technology
+        </a></li>
+        <li><a href="#" class="nav-item" data-filter="music">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+          Music
+        </a></li>
+        <li><a href="#" class="nav-item" data-filter="gaming">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M12 12h.01M8 12h.01M16 12h.01M12 9v6"/></svg>
+          Gaming
+        </a></li>
+        <li><a href="#" class="nav-item" data-filter="science">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3H5l-2 6 5 5 5-5-2-6zm10 0h-4l-2 6 5 5 5-5-2-6z"/><path d="M14 19l-2-5-2 5"/><line x1="12" y1="21" x2="12" y2="19"/></svg>
+          Science
+        </a></li>
+        <li class="nav-divider"></li>
+        <li><a href="#" class="nav-item" data-filter="watchlater">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          Watch Later
+        </a></li>
+      </ul>
+
+      <div class="sidebar-footer">
+        <span class="mono">v2.4.1</span>
+      </div>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <main class="main" id="main">
+
+      <!-- HOME VIEW -->
+      <section id="homeView">
+        <div class="section-header">
+          <h2 id="sectionTitle">All Videos</h2>
+          <div class="sort-wrap">
+            <label for="sortSelect" class="sr-only">Sort by</label>
+            <select id="sortSelect" class="sort-select">
+              <option value="newest">Newest</option>
+              <option value="views">Most Viewed</option>
+              <option value="az">A → Z</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="filter-chips" id="filterChips">
+          <button class="chip active" data-cat="all">All</button>
+          <button class="chip" data-cat="technology">Technology</button>
+          <button class="chip" data-cat="music">Music</button>
+          <button class="chip" data-cat="gaming">Gaming</button>
+          <button class="chip" data-cat="science">Science</button>
+          <button class="chip" data-cat="education">Education</button>
+        </div>
+
+        <div class="video-grid" id="videoGrid"></div>
+
+        <p class="empty-state" id="emptyState" hidden>
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          No videos match your search.
+        </p>
+      </section>
+
+      <!-- DETAIL VIEW -->
+      <section id="detailView" hidden>
+        <button class="back-btn" id="backBtn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
+          Back
+        </button>
+
+        <div class="detail-layout">
+          <div class="detail-main">
+            <div class="video-player" id="videoPlayer">
+              <div class="player-thumb" id="playerThumb">
+                <button class="play-btn-large" id="playBtn" aria-label="Play video">
+                  <svg width="36" height="36" viewBox="0 0 24 24" fill="currentColor"><polygon points="5,3 19,12 5,21"/></svg>
+                </button>
+                <div class="player-overlay" id="playerOverlay">
+                  <span class="playing-label">▶ Playing</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="detail-info">
+              <h1 class="detail-title" id="detailTitle"></h1>
+              <div class="detail-meta">
+                <span class="detail-views" id="detailViews"></span>
+                <span class="detail-date" id="detailDate"></span>
+                <span class="detail-duration" id="detailDuration"></span>
+              </div>
+              <div class="detail-actions">
+                <button class="action-btn like-btn" id="likeBtn">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 9V5a3 3 0 00-3-3l-4 9v11h11.28a2 2 0 002-1.7l1.38-9a2 2 0 00-2-2.3H14z"/><path d="M7 22H4a2 2 0 01-2-2v-7a2 2 0 012-2h3"/></svg>
+                  <span id="likeCount"></span>
+                </button>
+                <button class="action-btn save-btn" id="saveBtn">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                  Save
+                </button>
+                <button class="action-btn share-btn">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+                  Share
+                </button>
+              </div>
+
+              <div class="channel-bar">
+                <div class="channel-avatar" id="channelAvatar"></div>
+                <div>
+                  <p class="channel-name" id="channelName"></p>
+                  <p class="channel-subs" id="channelSubs"></p>
+                </div>
+                <button class="subscribe-btn" id="subscribeBtn">Subscribe</button>
+              </div>
+
+              <p class="detail-desc" id="detailDesc"></p>
+
+              <div class="tags-row" id="tagsRow"></div>
+            </div>
+          </div>
+
+          <aside class="related-panel">
+            <h3 class="related-title">Up Next</h3>
+            <div id="relatedVideos"></div>
+          </aside>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
